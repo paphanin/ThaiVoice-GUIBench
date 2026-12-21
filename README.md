@@ -2,9 +2,10 @@
 
 **A Controlled Diagnostic Benchmark for Thai and Code-Switched Spoken GUI Grounding**
 
-Paphanin Amnuaikitwanit · Thepchai Supnithi · Nongnuch Ketui
+Paphanin Amnuaikitwanit<sup>*</sup> · Thepchai Supnithi · Nongnuch Ketui<sup>*</sup><br>
+<sup>*</sup> Corresponding authors
 
-[Paper (PDF)](paper/main.pdf) · [Hugging Face dataset](https://huggingface.co/datasets/Paphanin/ThaiVoice-GUIBench) · [Download v1.0.4](https://github.com/paphanin/ThaiVoice-GUIBench/releases/download/v1.0.4/ThaiVoice-GUIBench-v1.0.4.zip) · [Dataset card](DATASET_CARD.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+[Paper (PDF)](paper/main.pdf) · [Hugging Face dataset](https://huggingface.co/datasets/Paphanin/ThaiVoice-GUIBench) · [Download corrected v1.0.4](https://github.com/paphanin/ThaiVoice-GUIBench/releases/download/v1.0.4/ThaiVoice-GUIBench-v1.0.4-corrected.zip) · [Dataset card](DATASET_CARD.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Citation](CITATION.cff)
 
 How does the way a speaker describes a button affect where a model clicks? ThaiVoice-GUIBench holds the screen and target fixed while varying the command from a direct label to a visual description. Each trial pairs one synthetic screenshot with one spoken command and asks for a single click.
 

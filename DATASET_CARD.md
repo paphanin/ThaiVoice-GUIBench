@@ -1,6 +1,6 @@
 # ThaiVoice-GUIBench
 
-[Manuscript](https://github.com/paphanin/ThaiVoice-GUIBench/blob/v1.0.4/paper/main.pdf) · [Code and frozen results](https://github.com/paphanin/ThaiVoice-GUIBench/tree/v1.0.4) · [Reproduction package](https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.4)
+[Manuscript](https://github.com/paphanin/ThaiVoice-GUIBench/releases/download/v1.0.4/ThaiVoice-GUIBench-v1.0.4-corrected.pdf) · [Code and frozen results](https://github.com/paphanin/ThaiVoice-GUIBench/tree/v1.0.4) · [Reproduction package](https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.4)
 
 ## Task
 

@@ -1,5 +1,6 @@
 """Release integrity checks: reject accidental private/cache inclusions and damage."""
 
+import hashlib
 from pathlib import Path
 import json
 import zipfile
@@ -33,6 +34,13 @@ def test_citation_and_release_agree() -> None:
     assert f"v{citation['version']}" == VERSION
     assert citation["url"].endswith(f"/tag/{VERSION}")
     assert {"LICENSE", "LICENSE-MIT", "CITATION.cff", "DATASET_CARD.md"} <= set(DOC_FILES)
+
+
+def test_submission_pdf_matches_documented_digest() -> None:
+    root = Path(__file__).resolve().parents[1]
+    digest = hashlib.sha256((root / "paper/main.pdf").read_bytes()).hexdigest()
+    guide = (root / "docs/REPRODUCIBILITY.md").read_text(encoding="utf-8")
+    assert f"`{digest}`" in guide, "Check the submission PDF before publishing a new digest"
 
 
 def test_jsonl_preserves_unicode_separators_inside_transcripts() -> None:

@@ -26,4 +26,4 @@ IEEEtran conference/US Letter defaults replace generic margins and compressed re
 
 ## Manuscript revision in v1.0.4
 
-The revised author block includes ORCIDs and affiliations. Paphanin Amnuaikitwanit is the corresponding author. The acknowledgment retains grant identifier B13T690002-1. The per-tier figure appears on page 4. All floats precede the conclusion and acknowledgment. The manuscript contains six pages including references. See [the reproduction guide](../docs/REPRODUCIBILITY.md) for validation and release checks.
+The revised author block includes ORCIDs and affiliations. Paphanin Amnuaikitwanit and Nongnuch Ketui are the corresponding authors. The acknowledgment retains grant identifier B13T690002-1. The per-tier figure appears on page 4. All floats precede the conclusion and acknowledgment. The manuscript contains six pages including references. See [the reproduction guide](../docs/REPRODUCIBILITY.md) for validation and release checks.

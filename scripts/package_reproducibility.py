@@ -64,7 +64,7 @@ def build_release(root: Path, output: Path, version: str = VERSION) -> dict[str,
     metadata = {
         "name": "ThaiVoice-GUIBench", "version": version,
         "public_release_url": f"https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/{version}",
-        "scope": "Manuscript revision with frozen v1.0.3 data and predictions.",
+        "scope": "November 4 manuscript with two corresponding authors and frozen v1.0.3 data and predictions.",
         "reproduction_guide": "docs/REPRODUCIBILITY.md",
     }
     with zipfile.ZipFile(output, "w") as archive:
@@ -142,7 +142,7 @@ def main() -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--build", action="store_true")
     group.add_argument("--verify", type=Path)
-    parser.add_argument("--output", type=Path, default=Path(f"output/release/ThaiVoice-GUIBench-{VERSION}.zip"))
+    parser.add_argument("--output", type=Path, default=Path(f"output/release/ThaiVoice-GUIBench-{VERSION}-corrected.zip"))
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     if args.build:

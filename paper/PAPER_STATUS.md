@@ -1,6 +1,6 @@
 # Manuscript notes
 
-The [v1.0.4 release](https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.4) contains the six-page IEEE conference manuscript and matching source. The paper cites v1.0.3 for the unchanged experimental data. See [the reproduction guide](../docs/REPRODUCIBILITY.md) for build instructions and [the release history](../CHANGELOG.md) for version differences.
+The [corrected v1.0.4 archive](https://github.com/paphanin/ThaiVoice-GUIBench/releases/download/v1.0.4/ThaiVoice-GUIBench-v1.0.4-corrected.zip) contains the November 4 submission PDF and its LaTeX source. Paphanin Amnuaikitwanit and Nongnuch Ketui are the corresponding authors. The final PDF was exported from Word after conversion from LaTeX. Compiling the TeX source produces a six-page version with different typesetting. The paper cites v1.0.3 for the unchanged experimental data. See [the reproduction guide](../docs/REPRODUCIBILITY.md) for build instructions and [the release history](../CHANGELOG.md) for version differences.
 
 ## Revised interpretation
 
