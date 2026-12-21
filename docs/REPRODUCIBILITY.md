@@ -1,10 +1,10 @@
-# ThaiVoice-GUIBench v1.0.3: reproducibility and reporting
+# Reproducing ThaiVoice-GUIBench v1.0.4
 
 ## Access and revision scope
 
-The public versioned release is https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.3. Download the `ThaiVoice-GUIBench-v1.0.3.zip` asset; GitHub's generated source archive is a separate convenience copy. A local copy is at `output/release/ThaiVoice-GUIBench-v1.0.3.zip`.
+Download the [v1.0.4 archive](https://github.com/paphanin/ThaiVoice-GUIBench/releases/download/v1.0.4/ThaiVoice-GUIBench-v1.0.4.zip) and extract it. Run the commands below from the extracted directory. Place the downloaded ZIP in `output/release/` for the final check or pass its actual path. The release ZIP contains checksums for every member except the checksum list.
 
-This revision adds reporting and IEEE formatting only: no speech synthesis, ASR, correction, model inference, new human study, threshold tuning, or annotation changes were performed. The paper remains strictly 4--6 pages including references. Use the release tag and checksummed asset for reproducible access.
+The manuscript cites [v1.0.3](https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.3), the archived experimental inputs and outputs. Version v1.0.4 updates the paper and release documentation. It preserves the same benchmark files and recorded experiments. No new synthesis, inference, annotation or threshold tuning took place.
 
 ## Frozen benchmark and package contents
 
@@ -13,9 +13,15 @@ This revision adds reporting and IEEE formatting only: no speech synthesis, ASR,
 - 480 WAV files and manifest rows; 471 included, nine excluded. Excluded files remain in the archive, flagged in the manifest and exclusion log.
 - Original and audited command JSONL, intent mappings, screen images/metadata, splits, TTS/ASR manifests, both ASR output files, raw and corrected grounding predictions, raw responses, fixed corrections, aliases, threshold configurations, evaluation results, existing reruns, native-template probe, and review records.
 - Formal schemas, generation/evaluation code, validators, tests, exact prompt templates, available serving configurations, manuscript source/PDF, and figure source data.
-- `SHA256SUMS` covers every packaged file except itself. `RELEASE.json` records version and publication status. The ZIP has sorted members and fixed timestamps. Old 40-screen archives, caches, logs, smoke-test predictions, local environments, and credentials are excluded.
+- `SHA256SUMS` covers every packaged file except itself. `RELEASE.json` records the version and release URL. The ZIP has sorted members and fixed timestamps. Old 40-screen archives, caches, logs, smoke-test predictions, local environments, and credentials are excluded.
 
-`data/` records and their historical reports are frozen. Some historical reports contain stronger interpretations superseded by the revised paper and this guide; they are retained for provenance, not as current claims. The current paper's status and audit files describe the revised conclusions. The author block and PDF author metadata list Paphanin Amnuaikitwanit, Thepchai Supnithi, and Nongnuch Ketui in that order, as requested on 2026-10-20. Version v1.0.2 adds the coauthors; earlier releases are preserved. The authorship update does not change the documented single-author command review or single-reviewer case analysis.
+`data/` records and their historical reports are frozen. Some historical reports contain stronger interpretations superseded by the revised paper and this guide; they are retained for provenance, not as current claims. The current paper's status and audit files describe the revised conclusions. The author block and PDF author metadata list Paphanin Amnuaikitwanit, Thepchai Supnithi, and Nongnuch Ketui in that order. Version v1.0.2 adds the coauthors; earlier releases are preserved. The authorship update does not change the documented single-author command review or single-reviewer case analysis.
+
+## Hugging Face mirror
+
+The [v1.0.4 dataset](https://huggingface.co/datasets/Paphanin/ThaiVoice-GUIBench/tree/v1.0.4) has one row for each of the 480 manifest entries. The mirror retains the exact WAV and PNG bytes. It omits historical regeneration attempts, model outputs and review logs, which are in the GitHub archive. See the [dataset card](../DATASET_CARD.md) for the streaming WAV duration caveat.
+
+To rebuild the two Parquet files locally, use a separate Python 3.12 environment with `datasets==4.8.5` and `pyarrow==26.0.1`. Run `python scripts/export_huggingface.py` from the repository root. The exporter checks the transcript and split joins, validates inclusion counts and compares every reloaded row with the source, including media bytes. Files are written to `output/huggingface/data/`. This command makes no uploads.
 
 ## Command construction and author-confirmed review provenance
 
@@ -31,7 +37,7 @@ The author confirmed one human reviewer followed `data/analysis/FAILURE_ANALYSIS
 
 The sampler (`scripts/make_failure_review_sample.py`) deterministically selects unique (grounder, ASR, correction method, audio ID) tuples. It prioritizes correction transitions, false corrections, no-op variability, UI-TARS parse/out-of-bounds failures, T3/T4 errors, loanwords, and confusable labels, then balances tiers and model/method groups. Each tier has 35 cases; ASR models have 70 each; grounders have 71/69; A/B/C have 47/46/47. Sampling has no random seed because ordering and selection are deterministic. Priority flags overlap.
 
-The guide describes comparison of gold/raw/corrected text and clicks, one final taxonomy code per case, and concise evidence notes. Allowed categories cover lexical/segmentation, confusable labels, visual/positional failures, ambiguity, over-correction, TTS pronunciation, parse/out-of-bounds failures, correction/click associations, unchanged-prompt variability, and other. Some judgments require Thai proficiency or listening; automatic suggestions are not final labels. Outcome visibility and prefilled categories can bias interpretation. The sample is purposive, not a benchmark prevalence estimate. Frozen qualitative notes with words such as ?helped? describe associations and do not isolate causality.
+The guide describes comparison of gold/raw/corrected text and clicks, one final taxonomy code per case, and concise evidence notes. Allowed categories cover lexical/segmentation, confusable labels, visual/positional failures, ambiguity, over-correction, TTS pronunciation, parse/out-of-bounds failures, correction/click associations, unchanged-prompt variability, and other. Some judgments require Thai proficiency or listening; automatic suggestions are not final labels. Outcome visibility and prefilled categories can bias interpretation. The sample is purposive, not a benchmark prevalence estimate. Frozen qualitative notes with words such as "helped" describe associations and do not isolate causality.
 
 ## Audio schedule, exclusions, and denominators
 
@@ -88,7 +94,7 @@ python scripts/validate_asr_outputs.py --model typhoon_asr_api --outputs data/as
 python scripts/validate_corrections.py
 python scripts/validate_grounding_predictions.py --predictions data/predictions/grounding_predictions.jsonl
 python scripts/validate_grounding_predictions.py --predictions data/predictions/phase2_rerun_g2/grounding_predictions_rerun.jsonl
-python scripts/package_reproducibility.py --verify output/release/ThaiVoice-GUIBench-v1.0.3.zip
+python scripts/package_reproducibility.py --verify output/release/ThaiVoice-GUIBench-v1.0.4.zip
 ```
 
 `pytest` includes tests for corruption/exclusion behavior in the release packager. The native-format probe has a distinct record format; use the frozen probe runner/analysis records rather than passing it to the main JSON-protocol prediction schema.
@@ -104,7 +110,3 @@ Recomputing ASR WER additionally requires historical `pythainlp==5.3.4`; it is n
 From `paper/`, build with `pdflatex --disable-installer -interaction=nonstopmode -halt-on-error main.tex`, `bibtex main`, then pdfLaTeX twice. The unmodified class, bibliography style, citation support, and missing standard Times/Courier definitions/metrics are included; template provenance is in `paper/TEMPLATE_PROVENANCE.md`. The manuscript uses IEEE conference/US Letter defaults, includes the required first-page copyright notice, and must pass the 4--6-page gate after any availability-link edit. No online PDF eXpress certification is claimed.
 
 Build a release from the source tree with `python scripts/package_reproducibility.py --build`. The command verifies archive checksums, benchmark counts, and all primary referenced screen/audio/raw-response files. Rebuild after changing the paper, documentation, or publication URL; do not ship a stale PDF or checksum list.
-
-## Funding statement update, 2026-10-20
-
-Version v1.0.3 adds the user-supplied funding statement verbatim as the final paragraph before the references. The exact source is `paper/sections/funding.tex`. Scientific results, data, author order, and prior releases are unchanged.

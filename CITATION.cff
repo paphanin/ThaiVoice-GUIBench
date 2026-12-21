@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the version of ThaiVoice-GUIBench used in your experiments and credit the accompanying manuscript."
+type: dataset
+title: "ThaiVoice-GUIBench: A Controlled Diagnostic Benchmark for Thai and Code-Switched Spoken GUI Grounding"
+authors:
+  - family-names: Amnuaikitwanit
+    given-names: Paphanin
+    orcid: "https://orcid.org/0009-0008-5964-7163"
+  - family-names: Supnithi
+    given-names: Thepchai
+    orcid: "https://orcid.org/0000-0003-0173-1908"
+  - family-names: Ketui
+    given-names: Nongnuch
+    orcid: "https://orcid.org/0000-0002-6417-6593"
+version: "1.0.4"
+date-released: "2026-12-21"
+repository-code: "https://github.com/paphanin/ThaiVoice-GUIBench"
+url: "https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.4"
+license-url: "https://github.com/paphanin/ThaiVoice-GUIBench/blob/v1.0.4/LICENSE"
+keywords:
+  - Thai
+  - spoken GUI grounding
+  - speech recognition
+  - synthetic speech
+  - multimodal evaluation

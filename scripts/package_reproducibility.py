@@ -10,8 +10,8 @@ import re
 import zipfile
 
 
-VERSION = "v1.0.3"
-ZIP_DATE = (2026, 10, 20, 0, 0, 0)
+VERSION = "v1.0.4"
+ZIP_DATE = (2026, 12, 21, 0, 0, 0)
 SOURCE_DIRS = ("configs", "schemas", "scripts", "tests", "figures", "paper")
 DATA_DIRS = (
     "analysis", "asr_outputs", "audio", "corrections", "intents",
@@ -20,7 +20,12 @@ DATA_DIRS = (
 SOURCE_SUFFIXES = {".py", ".yaml", ".yml", ".json", ".tex", ".bib", ".cls", ".bst", ".sty", ".fd", ".tfm", ".vf", ".txt", ".pdf", ".md", ".csv", ".svg", ".png"}
 EXCLUDED_PARTS = {"archive", "__pycache__", "cache", "logs", "g2_smoke_eval"}
 EXCLUDED_NAMES = {".DS_Store", "g2_smoke.jsonl", "native_audit_expansion_40_blocked_duplicates.csv"}
-DOC_FILES = ("README.md", "AGENTS.md", ".gitattributes", "docs/REPRODUCIBILITY.md", "docs/DATASET_FREEZE_20_SCREENS.md", "requirements-validation.txt")
+DOC_FILES = (
+    "README.md", "AGENTS.md", ".gitattributes", ".gitignore", "CITATION.cff",
+    "LICENSE", "LICENSE-MIT", "DATASET_CARD.md", "CHANGELOG.md",
+    "docs/REPRODUCIBILITY.md", "docs/DATASET_FREEZE_20_SCREENS.md",
+    "requirements-validation.txt", "pytest.ini",
+)
 
 
 def release_files(root: Path) -> list[Path]:
@@ -58,8 +63,8 @@ def build_release(root: Path, output: Path, version: str = VERSION) -> dict[str,
     checksums: dict[str, str] = {}
     metadata = {
         "name": "ThaiVoice-GUIBench", "version": version,
-        "public_release_url": "https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.3",
-        "scope": "Frozen 20-screen diagnostic benchmark; no new model runs.",
+        "public_release_url": f"https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/{version}",
+        "scope": "Manuscript revision with frozen v1.0.3 data and predictions.",
         "reproduction_guide": "docs/REPRODUCIBILITY.md",
     }
     with zipfile.ZipFile(output, "w") as archive:
@@ -109,6 +114,11 @@ def verify_release(path: Path) -> dict[str, object]:
 
         def rows(relative: str) -> list[dict]:
             return jsonl_records(archive.read(prefix + relative))
+
+        metadata = json.loads(archive.read(prefix + "RELEASE.json"))
+        version = metadata["version"]
+        if prefix != f"ThaiVoice-GUIBench-{version}/" or not metadata["public_release_url"].endswith(f"/tag/{version}"):
+            raise ValueError("release version disagrees with archive root or URL")
 
         screens = rows("data/screens/screens.jsonl")
         utterances = rows("data/utterances/utterances_audited.jsonl")

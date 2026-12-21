@@ -1,0 +1,35 @@
+ThaiVoice-GUIBench | License by component
+
+Original software
+-----------------
+The MIT License in LICENSE-MIT applies to original code in scripts/ and
+tests/, including the release tools. It does not license the data processed
+by that code.
+
+Original benchmark content
+--------------------------
+Copyright (c) 2026 ThaiVoice-GUIBench authors
+
+The authors license their original command text, intents, annotations,
+split assignments and synthetic screen designs and images under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Credit Paphanin Amnuaikitwanit, Thepchai Supnithi and Nongnuch Ketui,
+include the title ThaiVoice-GUIBench, link to the source and the license,
+and indicate any changes. Source for this release:
+https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.4
+
+Other materials
+---------------
+Neither grant covers the manuscript, paper figures, provider-generated
+speech, model responses, predictions, ASR outputs, or third-party materials.
+This distinction also applies when a file contains both original annotations
+and generated outputs. No additional license for those materials is granted
+here. Consult the relevant rights holders and applicable service terms
+before reuse. All audio is synthetic, produced with OpenAI and Microsoft
+Azure speech services.
+
+The paper retains its own copyright notice. TeX packages, fonts, and other
+third-party dependencies retain their respective licenses and notices.
+See paper/TEMPLATE_PROVENANCE.md and paper/PSNFSS_README.txt.

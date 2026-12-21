@@ -1,11 +1,11 @@
 \begin{table*}[t]
 \centering
-\caption{Baseline grounding (percent). Click includes failures; PFail is parse-failure rate. Gold has 32 commands per tier; each ASR condition has 111 T1 and 120 T2--T4 audio items. Tier scores are condition-specific, not model ceilings.}
+\caption{Baseline grounding (\%). Click includes failures. PFail is parse-failure rate. Gold has 32 commands per tier. ASR conditions have 111 T1 items. They have 120 items in each of T2, T3, and T4. Scores by tier are condition-specific. They are not model ceilings.}
 \label{tab:grounding}
 \small
 \begin{tabular}{llrrrrrrr}
 \toprule
-Model & Transcript & $n$ & Click & PFail & T1 & T2 & T3 & T4 \\
+Model & Transcript & n & Click & PFail & T1 & T2 & T3 & T4 \\
 \midrule
 GPT-5.5 & Gold & 128 & 76.56 & 0.00 & 100.00 & 71.88 & 71.88 & 62.50 \\
 GPT-5.5 & Whisper & 471 & 75.80 & 0.00 & 100.00 & 73.33 & 72.50 & 59.17 \\

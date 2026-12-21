@@ -1,0 +1,38 @@
+# Local environments, editor files and credentials
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.DS_Store
+Thumbs.db
+.chart-data-*/
+.vscode/
+.idea/
+
+# Local builds, notes and superseded experiments
+/output/
+/tmp/
+/docs/PROJECT_CONTXT.md
+/data/archive/
+/data/audio/cache/
+/data/audio/logs/
+/data/predictions/g2_smoke.jsonl
+/data/predictions/g2_smoke_eval/
+/data/utterances/audit/native_audit_expansion_40_blocked_duplicates.csv
+/figures/figure1_pipeline_diagram.mmd
+
+# Keep the manuscript PDF, source and bundled TeX dependencies
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz

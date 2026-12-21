@@ -6,7 +6,33 @@ import zipfile
 
 import pytest
 
-from scripts.package_reproducibility import DOC_FILES, jsonl_records, release_files, verify_release, write_member
+from scripts.package_reproducibility import (
+    DOC_FILES, VERSION, build_release, jsonl_records, release_files, verify_release, write_member,
+)
+
+
+def test_release_metadata_follows_requested_version(tmp_path: Path) -> None:
+    for relative in DOC_FILES:
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("test", encoding="utf-8")
+    output = tmp_path / "release.zip"
+    build_release(tmp_path, output, version="v2.0.0")
+    with zipfile.ZipFile(output) as archive:
+        meta = json.loads(archive.read("ThaiVoice-GUIBench-v2.0.0/RELEASE.json"))
+        assert meta["version"] == "v2.0.0"
+        assert meta["public_release_url"].endswith("/tag/v2.0.0")
+
+
+def test_citation_and_release_agree() -> None:
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    citation = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
+    assert citation["type"] == "dataset"
+    assert f"v{citation['version']}" == VERSION
+    assert citation["url"].endswith(f"/tag/{VERSION}")
+    assert {"LICENSE", "LICENSE-MIT", "CITATION.cff", "DATASET_CARD.md"} <= set(DOC_FILES)
 
 
 def test_jsonl_preserves_unicode_separators_inside_transcripts() -> None:

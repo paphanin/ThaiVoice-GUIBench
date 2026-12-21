@@ -22,18 +22,8 @@ Reporting and IEEE formatting changes use existing results. Dataset labels, targ
 
 All six baseline aggregate rows and 24 tier scores match the frozen Table 3 CSV at printed precision. The consolidated correction table retains all literal metrics and net counts, with 12 model deltas checked against the frozen CSV. Changed/unchanged numeric rows are identical to the original. Ten validators pass; full pytest and release-integrity results are retained in the revision logs. The packager preserves literal LF-delimited JSONL: Unicode U+0085/U+2028 inside transcript strings do not split records.
 
-IEEEtran conference/US Letter defaults replace generic margins and compressed references. Six pages include references; the requested copyright notice is on page 1 once. All pages are rendered and inspected, all fonts embedded, and no Type 3 font, overfull box, unresolved citation/reference, or font substitution remains. The class's normal reference trigger balances the last page. Remaining underfull warnings are visually acceptable.
+IEEEtran conference/US Letter defaults replace generic margins and compressed references. Six pages include references; the requested copyright notice is on page 1 once. All pages are rendered and inspected, all fonts embedded, and no Type 3 font, overfull box, unresolved citation/reference, or font substitution remains. Remaining underfull warnings are visually acceptable.
 
-## Deliverables and public-access verification
+## Manuscript revision in v1.0.4
 
-`paper/main.pdf` and matching source accompany the benchmark at https://github.com/paphanin/ThaiVoice-GUIBench/releases/tag/v1.0.3. Release checks cover every checksum, expected benchmark counts, and referenced screen/audio/raw-response files. The publication workflow checks anonymous public access and compares the downloaded asset's SHA-256 with the local ZIP. The download verification record is outside the archive to avoid self-referential checksums. No IEEE PDF eXpress or venue-submission action is claimed.
-
-Historical data reports are frozen and may retain interpretations superseded by this audit. The revised manuscript and `docs/REPRODUCIBILITY.md` govern current claims.
-
-## Coauthor update, 2026-10-20
-
-Thepchai Supnithi and Nongnuch Ketui are added after Paphanin Amnuaikitwanit in the paper and PDF author metadata. Affiliations and additional review activities were not inferred. Version v1.0.2 preserves the prior releases and the frozen benchmark.
-
-## Funding statement update, 2026-10-20
-
-The provided funding text is inserted verbatim immediately before the references, with grant identifier `B13T690002-1`. No heading or extra funding claims are added. Version v1.0.3 leaves all benchmark records and earlier releases intact.
+The revised author block includes ORCIDs and affiliations. Paphanin Amnuaikitwanit is the corresponding author. The acknowledgment retains grant identifier B13T690002-1. The per-tier figure appears on page 4. All floats precede the conclusion and acknowledgment. The manuscript contains six pages including references. See [the reproduction guide](../docs/REPRODUCIBILITY.md) for validation and release checks.

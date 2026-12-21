@@ -1,11 +1,19 @@
 \section{Related Work}
+
 \IEEEpubidadjcol
 
 \paragraph{Multilingual and Thai ASR}
-Large multilingual ASR systems provide practical baselines across languages and acoustic conditions \cite{radford2023whisper,fasterwhisper}. Code-switched ASR remains data-scarce and difficult even when multilingual resources are transferred \cite{winata2020codeswitch}. Thai research distinguishes English code-mixing from established borrowing \cite{rungrojsuwan2023mixing}, and loanwords may undergo systematic phonological adaptation \cite{kenstowicz2006thai}. Because Thai spaces do not consistently delimit words, we pair character error rate with Thai-tokenized word error rate using PyThaiNLP \cite{pythainlp}, and separately track English loanwords. Our TTS diagnostic is not a substitute for a real Thai--English code-switched speech corpus.
+
+Large multilingual ASR systems provide a baseline for numerous languages and recording situations \cite{radford2023whisper}, \cite{fasterwhisper}. The task of modeling code-switching remains difficult. Training data are typically insufficient, even when using resources from other languages \cite{winata2020codeswitch}.
+
+In addition to code-mixing with English, Thai has established loanwords \cite{rungrojsuwan2023mixing}, which may undergo regular pronunciation variations \cite{kenstowicz2006thai}. Because Thai does not consistently use spaces between words, we report character error rate as well as Thai-tokenized word error rate using PyThaiNLP \cite{pythainlp}.
+
+Finally, we report the results for the English loanwords separately. This TTS benchmark is not intended to replace a true Thai-English code-switched speech corpus.
 
 \paragraph{Spoken interaction and GUI grounding}
-Spoken assistants have used graphical feedback to expose incremental understanding \cite{kennington2016spoken}; more recent speech-driven GUI agents consume audio and screenshots directly for grounding and planning \cite{han2025guirobotron}. In parallel, visual UI grounding maps free-form language and screenshots to interface elements \cite{qian2024visual}, while UI-TARS extends screenshot-based grounding toward native GUI action models \cite{uitars}. We instead isolate one coordinate prediction in a cascaded TTS--ASR pipeline. This narrow protocol makes transcript errors, target containment, parse failure, and out-of-bounds behavior directly measurable.
+
+Spoken interaction systems have incorporated visual feedback to show their understanding during speech \cite{kennington2016spoken}. More recent speech-driven GUI agents use audio and screenshots for grounding and GUI action planning \cite{han2025guirobotron}. For visual UI grounding, free-form language and a screenshot are used to find the interface element \cite{qian2024visual}. UI-TARS can be used for screenshot-based grounding and native GUI actions \cite{uitars}. In this study, we predict a single click coordinate based on the transcript of the spoken command and the screenshot. The transcript errors, clicks inside the target, parse failures, and clicks outside the image are also reported.
 
 \paragraph{Context-aware transcript correction}
-Downstream context can constrain ASR correction, and visible interface strings provide a compact domain lexicon. That context is also risky: matching a plausible screen label can alter an already adequate transcript or inject a label unsupported by an intent-level command. We treat screen-aware correction as a fixed intervention rather than a learned component, report recovery together with false-correction rate, and report changed-text associations alongside unchanged-prompt variability without isolating causality.
+
+Screen labels can provide a short list of words to correct the ASR. However, they can also lead to incorrect transcript edits. A plausible label can change a decent transcript or add words without support in the intent-level command. We use fixed rules for screen-aware correction (no learned model), and report the recovery and false-correction rates. The comparison of the changes in click with the text edits vs. the variation on the unchanged prompts are also recorded.
